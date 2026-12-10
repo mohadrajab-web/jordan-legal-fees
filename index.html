@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة الحد الأدنى لأتعاب المحاماة - نقابة المحامين الأردنيين</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1b365d;
+      --primary-light: #2c5282;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --border: #e2e8f0;
+      --success-bg: #f0fff4;
+      --success-border: #68d391;
+      --warn-bg: #fffaf0;
+      --warn-border: #f6ad55;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    select,
+    input[type="number"] {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.15);
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.92rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-secondary {
+      background: #edf2f7;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .result-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .result-amount {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0 10px;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #744210;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: right;
+    }
+
+    th {
+      background: #f7fafc;
+      color: var(--primary);
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    details ul {
+      margin: 10px 0 0;
+      padding-right: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 8px 16px 28px;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>حاسبة الحد الأدنى لأتعاب المحامين</h1>
+    <p>وفق قرار مجلس نقابة المحامين الأردنيين رقم (11971) تاريخ 2026/11/14 — ساري من 2027/01/10</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>بيانات الخدمة القانونية / الدعوى</h2>
+
+      <div class="field">
+        <label for="serviceType">اختر نوع الدعوى أو الخدمة القانونية</label>
+        <select id="serviceType" onchange="updateFormFields()">
+          <optgroup label="أولاً: الدعاوى الحقوقية">
+            <option value="civil_financial">1-أ. دعاوى المطالبات أو منع المطالبات المالية</option>
+            <option value="civil_negotiable">1-ب. دعاوى مالية ناشئة عن أوراق تجارية وسندات تعهد</option>
+            <option value="civil_expropriation">2. دعاوى الاستملاك (على فرق القيمة)</option>
+            <option value="civil_non_valued_concil">3. دعاوى وطلبات حقوقية غير مقدرة القيمة — محاكم الصلح (500 دينار)</option>
+            <option value="civil_non_valued_first">3. دعاوى وطلبات حقوقية غير مقدرة القيمة — البداية واللجان (1,000 دينار)</option>
+          </optgroup>
+          <optgroup label="ثانياً: الدعاوى الجزائية">
+            <option value="criminal_concil">محاكم الصلح (500 دينار)</option>
+            <option value="criminal_first">محاكم البداية (1,000 دينار)</option>
+            <option value="criminal_felony">الجنايات الكبرى (2,000 دينار / 3,000 دينار للإعدام أو الأشغال المؤبدة)</option>
+            <option value="criminal_military">المحاكم العسكرية وأمن الدولة</option>
+          </optgroup>
+          <optgroup label="ثالثاً: الدعاوى الإدارية">
+            <option value="admin_employees">أ. الحقوق المتعلقة بالموظفين والعقوبات التأديبية (1,000 دينار)</option>
+            <option value="admin_other">ب. باقي الدعاوى الإدارية (1,500 دينار)</option>
+          </optgroup>
+          <optgroup label="رابعاً إلى تاسعاً: خدمات ودعاوى أخرى">
+            <option value="tax_customs">رابعاً: الدعاوى الضريبية والجمركية (نسب 1-أ على التنزيل، حد أدنى 1,000 دينار)</option>
+            <option value="legal_notice">خامساً: الإنذار العدلي (100 دينار)</option>
+            <option value="contracts">سادساً: تنظيم العقود (0.5% من قيمة العقد، حد أدنى 300 دينار)</option>
+            <option value="companies_ip_new">سابعاً: تأسيس شركات / ملكية فكرية / علامات وأسماء تجارية (1,000 دينار للطلب)</option>
+            <option value="companies_ip_amend">سابعاً: تعديلات على الشركات أو الملكية الفكرية والعلامات والأسماء (200 دينار)</option>
+            <option value="retainer_public">ثامناً-أ: وكالة سنوية لشركة مساهمة عامة (500 دينار شهرياً = 6,000 دينار سنوياً)</option>
+            <option value="retainer_other">ثامناً-ب: وكالة سنوية لباقي الشركات (حد أدنى 1,500 دينار سنوياً)</option>
+            <option value="consultation">تاسعاً: الاستشارات القانونية (50 دينار للساعة الواحدة)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div id="amountGroup" class="field hidden">
+        <label id="amountLabel" for="amountInput">القيمة (بالدينار الأردني)</label>
+        <input type="number" id="amountInput" min="0" step="0.01" placeholder="مثال: 1000" />
+        <div id="amountHint" class="hint"></div>
+      </div>
+
+      <div id="expropriationGroup" class="grid hidden">
+        <div class="field">
+          <label for="offeredAmount">المعروض من الجهة المستملكة (دينار)</label>
+          <input type="number" id="offeredAmount" min="0" step="0.01" placeholder="0" />
+        </div>
+        <div class="field">
+          <label for="awardedAmount">المحكوم به أو المتصالح عليه (دينار)</label>
+          <input type="number" id="awardedAmount" min="0" step="0.01" placeholder="0" />
+        </div>
+      </div>
+
+      <div id="felonyGroup" class="field hidden">
+        <label for="felonyPenalty">وصف العقوبة المسندة</label>
+        <select id="felonyPenalty">
+          <option value="standard">جناية كبرى عادية (الحد الأدنى 2,000 دينار)</option>
+          <option value="severe">العقوبة الإعدام أو الأشغال المؤبدة (الحد الأدنى 3,000 دينار)</option>
+        </select>
+      </div>
+
+      <div id="militaryGroup" class="field hidden">
+        <label for="militaryTier">درجة / نوع القضية الجزائية</label>
+        <select id="militaryTier">
+          <option value="concil">بمستوى محاكم الصلح (500 دينار)</option>
+          <option value="first">بمستوى محاكم البداية (1,000 دينار)</option>
+          <option value="felony">بمستوى الجنايات الكبرى (2,000 دينار)</option>
+          <option value="felony_severe">جناية عقوبتها الإعدام أو الأشغال المؤبدة (3,000 دينار)</option>
+        </select>
+      </div>
+
+      <div id="personalClaimGroup" class="field hidden">
+        <div class="checkbox-row">
+          <input type="checkbox" id="hasPersonalClaim" onchange="togglePersonalClaimInput()" />
+          <label for="hasPersonalClaim" style="margin:0;">يوجد ادعاء بالحق الشخصي (تُطبق عليه نسب الدعاوى الحقوقية 1-أ)</label>
+        </div>
+        <div id="personalClaimAmountWrap" class="field hidden" style="margin-top:10px;">
+          <label for="personalClaimAmount">قيمة الادعاء بالحق الشخصي (دينار)</label>
+          <input type="number" id="personalClaimAmount" min="0" step="0.01" placeholder="0" />
+        </div>
+      </div>
+
+      <div id="hoursGroup" class="field hidden">
+        <label for="hoursInput">عدد الساعات</label>
+        <input type="number" id="hoursInput" min="0.5" step="0.5" value="1" />
+        <div class="hint">الحد الأدنى 50 ديناراً للساعة الواحدة.</div>
+      </div>
+
+      <div id="monthsGroup" class="field hidden">
+        <label for="monthsInput">عدد الأشهر</label>
+        <input type="number" id="monthsInput" min="1" max="12" step="1" value="12" />
+        <div class="hint">لا يقل عن 500 دينار شهرياً (6,000 دينار للسنة الكاملة).</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="calculateFees()">احسب الحد الأدنى للأتعاب</button>
+        <button class="btn-secondary" onclick="resetForm()">إعادة تعيين</button>
+      </div>
+    </div>
+
+    <div id="resultCard" class="card hidden">
+      <h2>نتيجة الحساب</h2>
+      <div id="resultContent"></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>الضوابط العامة والحالات المستثناة من الحد الأدنى (المادة 46 والبنود عاشراً – ثاني عشر)</summary>
+        <ul>
+          <li><strong>سقف الأتعاب (المادة 46 من قانون نقابة المحامين):</strong> يُمنع تجاوز بدل الأتعاب عن <strong>25%</strong> من قيمة المتنازع عليه إلا بموافقة مجلس النقابة.</li>
+          <li><strong>عاشراً (أ):</strong> إذا كانت الخدمة القانونية مقدمة إلى الأزواج والأصول والفروع حتى الدرجة الرابعة.</li>
+          <li><strong>عاشراً (ب):</strong> في الحالات الإنسانية وبعد موافقة النقيب.</li>
+          <li><strong>عاشراً (ج):</strong> إذا تم تكليفه من قِبل نقيب المحامين سنداً لأحكام المادة (100/أ/7) من قانون نقابة المحامين النظاميين وفق المساعدة المجانية.</li>
+          <li><strong>حادي عشر:</strong> إذا ثبت عدم قدرة طالب الخدمة على تحمل الكلف بموجب نظام المساعدة القانونية في النقابة، يتحمل صندوق المساعدة كلف الأتعاب وفق أحكامه.</li>
+          <li><strong>ثاني عشر:</strong> يُستثنى من أحكام هذا الجدول الأتعاب المدفوعة بموجب نظام المساعدة القانونية في وزارة العدل.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    <p>إعداد: الأستاذ المحامي <strong>محمد رجب منسيه</strong> — هاتف: <a href="tel:0780660080">0780660080</a></p>
+    <p>تم إعداد هذه الحاسبة لأغراض التقدير والاطلاع بناءً على نص القرار المرفق.</p>
+  </footer>
+
+  <script>
+    const BRACKET_SIZE = 20000;
+
+    function calculateTieredFee(amount, firstRate) {
+      if (!amount || amount <= 0) {
+        return { total: 0, breakdown: [] };
+      }
+
+      let remaining = amount;
+      let total = 0;
+      let bracketIndex = 0;
+      const breakdown = [];
+
+      while (remaining > 0) {
+        const chunk = Math.min(remaining, BRACKET_SIZE);
+        const rate = Math.max(0.01, firstRate - bracketIndex * 0.01);
+        const fee = chunk * rate;
+
+        total += fee;
+        breakdown.push({
+          bracket: bracketIndex + 1,
+          amount: chunk,
+          ratePercent: +(rate * 100).toFixed(2),
+          fee
+        });
+
+        remaining -= chunk;
+        bracketIndex++;
+      }
+
+      return { total, breakdown };
+    }
+
+    function formatJOD(num) {
+      return (
+        Number(num).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + " دينار"
+      );
+    }
+
+    function hideAllDynamicFields() {
+      [
+        "amountGroup",
+        "expropriationGroup",
+        "felonyGroup",
+        "militaryGroup",
+        "personalClaimGroup",
+        "hoursGroup",
+        "monthsGroup"
+      ].forEach((id) => document.getElementById(id).classList.add("hidden"));
+    }
+
+    function updateFormFields() {
+      const type = document.getElementById("serviceType").value;
+      hideAllDynamicFields();
+      document.getElementById("resultCard").classList.add("hidden");
+
+      const amountGroup = document.getElementById("amountGroup");
+      const amountLabel = document.getElementById("amountLabel");
+      const amountHint = document.getElementById("amountHint");
+
+      if (type === "civil_financial") {
+        amountGroup.classList.remove("hidden");
+        amountLabel.textContent = "قيمة الادعاء / المنع المالي (دينار)";
+        amountHint.textContent = "10% لأول 20,000 دينار، 9% للثانية، 8% للثالثة، وهكذا حتى 1% مهما كانت القيمة.";
+      } else if (type === "civil_negotiable") {
+        amountGroup.classList.remove("hidden");
+        amountLabel.textContent = "قيمة الادعاء في الورقة التجارية أو سند التعهد (دينار)";
+        amountHint.textContent = "7% لأول 20,000 دينار، 6% للثانية، 5% للثالثة، وهكذا حتى 1% مهما كانت القيمة.";
+      } else if (type === "civil_expropriation") {
+        document.getElementById("expropriationGroup").classList.remove("hidden");
+      } else if (type === "criminal_concil" || type === "criminal_first") {
+        document.getElementById("personalClaimGroup").classList.remove("hidden");
+      } else if (type === "criminal_felony") {
+        document.getElementById("felonyGroup").classList.remove("hidden");
+        document.getElementById("personalClaimGroup").classList.remove("hidden");
+      } else if (type === "criminal_military") {
+        document.getElementById("militaryGroup").classList.remove("hidden");
+        document.getElementById("personalClaimGroup").classList.remove("hidden");
+      } else if (type === "tax_customs") {
+        amountGroup.classList.remove("hidden");
+        amountLabel.textContent = "قيمة التنزيل للغرامة والرسم والضريبة (دينار)";
+        amountHint.textContent = "تُطبق نسب البند (1-أ) على قيمة التنزيل، وبحد أدنى 1,000 دينار في جميع الأحوال.";
+      } else if (type === "contracts") {
+        amountGroup.classList.remove("hidden");
+        amountLabel.textContent = "قيمة العقد (دينار)";
+        amountHint.textContent = "0.5% من قيمة العقد، وفي جميع الأحوال لا يقل عن 300 دينار.";
+      } else if (type === "retainer_public") {
+        document.getElementById("monthsGroup").classList.remove("hidden");
+      } else if (type === "retainer_other") {
+        amountGroup.classList.remove("hidden");
+        amountLabel.textContent = "بدل الأتعاب السنوي المتفق عليه (دينار)";
+        amountHint.textContent = "لا يقل عن 1,500 دينار سنوياً، وتُطبق الشرائح والنسب على الدعاوى المقامة بموجب الاتفاق.";
+      } else if (type === "consultation") {
+        document.getElementById("hoursGroup").classList.remove("hidden");
+      }
+    }
+
+    function togglePersonalClaimInput() {
+      const checked = document.getElementById("hasPersonalClaim").checked;
+      const wrap = document.getElementById("personalClaimAmountWrap");
+      if (checked) {
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+        document.getElementById("personalClaimAmount").value = "";
+      }
+    }
+
+    function renderBreakdownTable(breakdown) {
+      if (!breakdown || !breakdown.length) return "";
+      let rows = breakdown
+        .map(
+          (b) => `
+          <tr>
+            <td>الشريحة (${b.bracket})</td>
+            <td>${formatJOD(b.amount)}</td>
+            <td>${b.ratePercent}%</td>
+            <td>${formatJOD(b.fee)}</td>
+          </tr>`
+        )
+        .join("");
+
+      return `
+        <table>
+          <thead>
+            <tr>
+              <th>الشريحة (كل 20,000 دينار)</th>
+              <th>المبلغ المحتسب</th>
+              <th>النسبة</th>
+              <th>بدل الأتعاب</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function calculateFees() {
+      const type = document.getElementById("serviceType").value;
+      const resultCard = document.getElementById("resultCard");
+      const resultContent = document.getElementById("resultContent");
+
+      let totalFee = 0;
+      let disputedValueForCap = null;
+      let detailsHtml = "";
+      let warningHtml = "";
+
+      if (type === "civil_financial" || type === "civil_negotiable") {
+        const amount = parseFloat(document.getElementById("amountInput").value) || 0;
+        const rate = type === "civil_financial" ? 0.10 : 0.07;
+        const calc = calculateTieredFee(amount, rate);
+        totalFee = calc.total;
+        disputedValueForCap = amount;
+        detailsHtml = `<p>قيمة الادعاء: <strong>${formatJOD(amount)}</strong></p>` + renderBreakdownTable(calc.breakdown);
+      } else if (type === "civil_expropriation") {
+        const offered = parseFloat(document.getElementById("offeredAmount").value) || 0;
+        const awarded = parseFloat(document.getElementById("awardedAmount").value) || 0;
+        const diff = Math.abs(awarded - offered);
+        const calc = calculateTieredFee(diff, 0.10);
+        totalFee = calc.total;
+        disputedValueForCap = diff;
+        detailsHtml = `
+          <p>المعروض: <strong>${formatJOD(offered)}</strong> | المحكوم به / المتصالح عليه: <strong>${formatJOD(awarded)}</strong></p>
+          <p>الفرق المحتسب: <strong>${formatJOD(diff)}</strong> (وفق نسب البند أولاً - 1أ)</p>
+          ${renderBreakdownTable(calc.breakdown)}
+        `;
+      } else if (type === "civil_non_valued_concil") {
+        totalFee = 500;
+        detailsHtml = `<p>دعوى / طلب حقوقي غير مقدر القيمة أمام محاكم الصلح.</p>`;
+      } else if (type === "civil_non_valued_first") {
+        totalFee = 1000;
+        detailsHtml = `<p>دعوى / طلب حقوقي غير مقدر القيمة أمام محاكم البداية واللجان.</p>`;
+      } else if (type.startsWith("criminal_")) {
+        let criminalFee = 0;
+        let labelText = "";
+
+        if (type === "criminal_concil") {
+          criminalFee = 500;
+          labelText = "الشق الجزائي — محاكم الصلح";
+        } else if (type === "criminal_first") {
+          criminalFee = 1000;
+          labelText = "الشق الجزائي — محاكم البداية";
+        } else if (type === "criminal_felony") {
+          const penalty = document.getElementById("felonyPenalty").value;
+          criminalFee = penalty === "severe" ? 3000 : 2000;
+          labelText =
+            penalty === "severe"
+              ? "الشق الجزائي — الجنايات الكبرى (إعدام أو أشغال مؤبدة)"
+              : "الشق الجزائي — الجنايات الكبرى";
+        } else if (type === "criminal_military") {
+          const tier = document.getElementById("militaryTier").value;
+          if (tier === "concil") {
+            criminalFee = 500;
+            labelText = "المحاكم العسكرية وأمن الدولة (بمستوى محاكم الصلح)";
+          } else if (tier === "first") {
+            criminalFee = 1000;
+            labelText = "المحاكم العسكرية وأمن الدولة (بمستوى محاكم البداية)";
+          } else if (tier === "felony") {
+            criminalFee = 2000;
+            labelText = "المحاكم العسكرية وأمن الدولة (بمستوى الجنايات الكبرى)";
+          } else {
+            criminalFee = 3000;
+            labelText = "المحاكم العسكرية وأمن الدولة (جناية عقوبتها الإعدام أو الأشغال المؤبدة)";
+          }
+        }
+
+        let personalFee = 0;
+        let personalHtml = "";
+        const hasClaim = document.getElementById("hasPersonalClaim").checked;
+        if (hasClaim) {
+          const claimAmt = parseFloat(document.getElementById("personalClaimAmount").value) || 0;
+          const claimCalc = calculateTieredFee(claimAmt, 0.10);
+          personalFee = claimCalc.total;
+          disputedValueForCap = claimAmt;
+          personalHtml = `
+            <p style="margin-top:8px;">بدل أتعاب الادعاء بالحق الشخصي (على مبلغ ${formatJOD(claimAmt)} وفق نسب أولاً 1-أ): <strong>${formatJOD(personalFee)}</strong></p>
+            ${renderBreakdownTable(claimCalc.breakdown)}
+          `;
+        }
+
+        totalFee = criminalFee + personalFee;
+        const summaryLine = hasClaim
+          ? `<p><strong>تفصيل الجمع:</strong> ${formatJOD(criminalFee)} (شق جزائي) + ${formatJOD(personalFee)} (حق شخصي) = <strong>${formatJOD(totalFee)}</strong></p>`
+          : "";
+
+        detailsHtml = `
+          <p>${labelText}: <strong>${formatJOD(criminalFee)}</strong></p>
+          ${personalHtml}
+          ${summaryLine}
+        `;
+      } else if (type === "admin_employees") {
+        totalFee = 1000;
+        detailsHtml = `<p>دعوى إدارية تتعلق بالحقوق المتعلقة بالموظفين والعقوبات التأديبية.</p>`;
+      } else if (type === "admin_other") {
+        totalFee = 1500;
+        detailsHtml = `<p>باقي الدعاوى الإدارية.</p>`;
+      } else if (type === "tax_customs") {
+        const reduction = parseFloat(document.getElementById("amountInput").value) || 0;
+        const calc = calculateTieredFee(reduction, 0.10);
+        const minFee = 1000;
+        totalFee = Math.max(minFee, calc.total);
+        disputedValueForCap = reduction;
+        detailsHtml = `
+          <p>قيمة التنزيل للغرامة والرسم والضريبة: <strong>${formatJOD(reduction)}</strong></p>
+          <p>الناتج حسب الشرائح: <strong>${formatJOD(calc.total)}</strong> | الحد الأدنى المقرر: <strong>${formatJOD(minFee)}</strong></p>
+          ${renderBreakdownTable(calc.breakdown)}
+        `;
+      } else if (type === "legal_notice") {
+        totalFee = 100;
+        detailsHtml = `<p>الإنذار العدلي.</p>`;
+      } else if (type === "contracts") {
+        const contractVal = parseFloat(document.getElementById("amountInput").value) || 0;
+        const halfPercent = contractVal * 0.005;
+        totalFee = Math.max(300, halfPercent);
+        disputedValueForCap = contractVal;
+        detailsHtml = `
+          <p>قيمة العقد: <strong>${formatJOD(contractVal)}</strong></p>
+          <p>0.5% من قيمة العقد = <strong>${formatJOD(halfPercent)}</strong> (الحد الأدنى 300 دينار).</p>
+        `;
+      } else if (type === "companies_ip_new") {
+        totalFee = 1000;
+        detailsHtml = `<p>عقد تأسيس شركة أو تسجيل حق ملكية فكرية أو علامة تجارية أو اسم تجاري (للطلب).</p>`;
+      } else if (type === "companies_ip_amend") {
+        totalFee = 200;
+        detailsHtml = `<p>تعديل على عقود الشركات أو الملكية الفكرية والعلامات والأسماء التجارية.</p>`;
+      } else if (type === "retainer_public") {
+        const months = Math.max(1, parseInt(document.getElementById("monthsInput").value, 10) || 1);
+        totalFee = months * 500;
+        detailsHtml = `<p>شركة مساهمة عامة: <strong>500 دينار</strong> شهرياً × <strong>${months}</strong> شهر.</p>`;
+      } else if (type === "retainer_other") {
+        const entered = parseFloat(document.getElementById("amountInput").value) || 0;
+        totalFee = Math.max(1500, entered);
+        detailsHtml = `<p>باقي الشركات: الحد الأدنى السنوي <strong>1,500 دينار</strong> (المُدخل: <strong>${formatJOD(entered)}</strong>).</p>`;
+      } else if (type === "consultation") {
+        const hours = Math.max(0, parseFloat(document.getElementById("hoursInput").value) || 0);
+        totalFee = hours * 50;
+        detailsHtml = `<p>الاستشارات القانونية: <strong>50 دينار</strong> للساعة × <strong>${hours}</strong> ساعة.</p>`;
+      }
+
+      if (disputedValueForCap && disputedValueForCap > 0) {
+        const maxAllowed = disputedValueForCap * 0.25;
+        if (totalFee > maxAllowed) {
+          warningHtml = `
+            <div class="alert-warn">
+              <strong>تنبيه (المادة 46 من قانون نقابة المحامين):</strong> القيمة المحسوبة تتجاوز 25% من قيمة المتنازع عليه (${formatJOD(maxAllowed)})، ولا يجوز تجاوز هذه النسبة إلا بموافقة مجلس النقابة.
+            </div>`;
+        }
+      }
+
+      resultContent.innerHTML = `
+        <div class="result-box">
+          <div>الحد الأدنى المستحق لأتعاب المحاماة:</div>
+          <div class="result-amount">${formatJOD(totalFee)}</div>
+          ${detailsHtml}
+        </div>
+        ${warningHtml}
+      `;
+      resultCard.classList.remove("hidden");
+    }
+
+    function resetForm() {
+      document.querySelectorAll("input[type='number']").forEach((inp) => (inp.value = ""));
+      document.getElementById("hoursInput").value = "1";
+      document.getElementById("monthsInput").value = "12";
+      document.getElementById("hasPersonalClaim").checked = false;
+      document.getElementById("personalClaimAmountWrap").classList.add("hidden");
+      updateFormFields();
+    }
+
+    updateFormFields();
+  </script>
+</body>
+</html>
